@@ -14,3 +14,5 @@ Why retrieval exists, a measured baseline, and the ingestion pipeline: loaders, 
 | [M13 Embeddings & Model Selection](m13_embeddings/README.md) | Core | ~4 h | 4 | 4 |
 | [M14 Vector Stores & Index Operations](m14_vector_stores/README.md) | Core | ~5 h | 6 | 4 |
 | [M15 Advanced Indexing Strategies](m15_advanced_indexing/README.md) | Core | ~5 h | 6 | 2 |
+
+Part exercise: [exercise/README.md](exercise/README.md), one task that draws on the modules above.

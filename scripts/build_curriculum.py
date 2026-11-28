@@ -623,6 +623,8 @@ def part_readme(p):
     for m in ms:
         mc, oc = mod_counts(m)
         L.append(f"| [M{m['num']:02d} {m['title']}]({m['folder']}/README.md) | {LEVELS[m['level']]} | ~{m['hours']} h | {mc} | {oc} |")
+    if (ROOT / p["folder"] / "exercise" / "README.md").exists():
+        L.append("\nPart exercise: [exercise/README.md](exercise/README.md), one task that draws on the modules above.")
     if p["id"] == "capstone":
         L.append(f"\nThen pick one of the [capstone projects](../capstones/README.md) (~{CAP_HOURS} h).")
     write(f"{p['folder']}/README.md", "\n".join(L))

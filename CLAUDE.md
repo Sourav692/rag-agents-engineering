@@ -28,7 +28,7 @@ Since 8 Nov 2026 (Phase 6) the course is the v2 curriculum in part folders. The 
 |---|---|
 | notebooks, helper files, `assets/` and `projects/` in the part folders | `CURRICULUM.md`, `NOTICE.md`, `THEORY.md` |
 | theory pages, diagrams and interactive labs in `mandatory/theory/` and `optional/theory/` | `docs/site/index.html` (interactive syllabus) |
-| every module's `lab/` (`README.md`, `solution/`, `data/`) | `<part>/README.md` and `<part>/<module>/README.md` |
+| every module's `lab/` (`README.md`, `solution/`, `data/`) and every part's `exercise/` | `<part>/README.md` and `<part>/<module>/README.md` |
 | `src/helpers/`, `src/rag_paths.py`, `src/lab_kit.py`, `data/` | `<part>/<module>/mandatory/theory/index.html` |
 | `curriculum.yaml` (the source of truth for the syllabus) | every `README.md` under `capstones/` |
 | `scripts/`, `tests/`, `.github/`, `.env.example` | `docs/agentic-architecture-coverage.md`, `docs/combined-repo.md` and their pages in `docs/site/` |
@@ -43,7 +43,11 @@ Notebooks ship with outputs cleared, as they did in the source repos.
 
 ```
 <part>/                                   e.g. p07_advanced_agents/
-  README.md                               generated: the part's modules
+  README.md                               generated: the part's modules, and a link to its exercise
+  exercise/                               the part exercise, where the part has one (see below)
+    README.md                             brief, before you start, steps, record, done when, mistakes, interview angle, solution
+    data/                                 as a lab's data/
+    solution/p<NN>_exercise_solution.ipynb  the worked solution, outputs cleared
   <module>/                               e.g. m26_coding_computer_use_and_deep_agents/
     README.md                             generated: objectives, lessons, tiers, sources
     assets/  projects/                    where the module has them
@@ -62,7 +66,8 @@ Notebooks ship with outputs cleared, as they did in the source repos.
 - Every module has all four tier folders; an empty one holds `.gitkeep`.
 - A lesson's tier is `optional` when it has notebooks and none is mandatory; otherwise `mandatory` (lessons with no notebook too). `lesson_tier()`, `lesson_dir()` and `lesson_pages()` in `scripts/curriculum_lib.py` give the paths.
 - Lab rules: a solution reads data only from `../data/` and may import from `src/` (`src/lab_kit.py` has the metrics and the TF-IDF baseline); it never reads `data/`, another module's folder or another lab's output. Lab data is at most 5 MB per lab. The shared corpus, `data/larkspur/`, is copied unchanged into `lab/data/larkspur/`. Numbers in a lab README come only from a real run of its solution, with the date and the models used. `tests/test_labs.py` checks these rules.
-- The build never writes under `lab/`, and never writes a theory page.
+- Part exercises: one task per part that draws on several of its modules, the site's track exercise at `/learn/<track>/exercise`. `exercise/` follows the lab rules (own data, outputs cleared, numbers only from a real run with its date and versions), and `tests/test_labs.py` checks it the same way. Every step must rest on something the part's lessons teach; a step they do not teach is marked *New here:*. The page's H1 is the site title; its Done when line for the track page is `doneWhen` in `docs/fde-site-copy.yaml`. P04's is the reference build.
+- The build never writes under `lab/` or `exercise/`, and never writes a theory page.
 
 ### Editing the curriculum
 
