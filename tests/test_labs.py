@@ -34,8 +34,10 @@ TOKEN = re.compile(r"sk-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}")
 REL = re.compile(r"(?:\.\./)+[\w./-]+")
 PARTS = sorted(p for p in ROOT.glob("p[0-9][0-9]_*") if p.is_dir())
 MODULES = sorted(m for p in PARTS for m in p.glob("m[0-9][0-9]_*") if m.is_dir())
-SOLUTIONS = sorted(s for m in MODULES for s in (m / "lab" / "solution").glob("*.ipynb"))
-LAB_DATA = sorted(d for m in MODULES if (d := m / "lab" / "data").is_dir())
+# A part's exercise (<part>/exercise/) follows the lab rules: README.md, data/, one solution notebook.
+EXERCISES = sorted(e for p in PARTS if (e := p / "exercise").is_dir())
+SOLUTIONS = sorted(s for d in [m / "lab" for m in MODULES] + EXERCISES for s in (d / "solution").glob("*.ipynb"))
+LAB_DATA = sorted(d for x in [m / "lab" for m in MODULES] + EXERCISES if (d := x / "data").is_dir())
 
 
 def _files(d: Path) -> list[str]:
@@ -57,6 +59,14 @@ def test_done_parts_have_one_solution_per_module():
             sol = ROOT / part / m["folder"] / "lab" / "solution"
             found = sorted(p.name for p in sol.glob("*.ipynb"))
             assert found == [f"m{m['num']:02d}_solution.ipynb"], f"{part}/{m['folder']}: {found}"
+
+
+def test_exercises_have_a_readme_and_one_solution():
+    for e in EXERCISES:
+        part = e.parent.name
+        assert (e / "README.md").is_file(), f"{part}/exercise: no README.md"
+        found = sorted(p.name for p in (e / "solution").glob("*.ipynb"))
+        assert found == [f"{part[:3]}_exercise_solution.ipynb"], f"{part}/exercise: {found}"
 
 
 def test_solutions_are_clean():

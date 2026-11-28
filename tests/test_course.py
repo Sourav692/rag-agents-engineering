@@ -15,10 +15,12 @@ from curriculum_lib import PART_GLOB, TIERS, items, lesson_dir, lesson_pages, lo
 
 CUR = load()
 ITEMS = items(CUR)
-# Lesson notebooks: every notebook in a part folder except the lab solutions, which are not lesson items.
+# Lesson notebooks: every notebook in a part folder except the module lab and part exercise solutions,
+# which are not lesson items.
 COURSE_NOTEBOOKS = sorted(
     p.relative_to(ROOT).as_posix() for p in ROOT.glob(f"{PART_GLOB}/**/*.ipynb")
     if ".ipynb_checkpoints" not in p.parts and "lab" not in p.relative_to(ROOT).parts[2:3]
+    and p.relative_to(ROOT).parts[1] != "exercise"
 )
 
 

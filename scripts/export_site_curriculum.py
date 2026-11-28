@@ -33,6 +33,9 @@ WPM = 180  # the site's reading speed
 LAB_MINUTES = 20  # plan assumption A9
 OPTIONAL_PARTS = {"graph", "adapt", "capstone"}  # Parts XII, XIII and XIV (plan 4.1)
 FIRST_PREREQUISITE = "orientation"  # the site's T0, which every track starts from
+# The site serves a part's exercise at /learn/<track>/exercise, so no module may take that slug.
+EXERCISE_SLUG = "exercise"
+DONE_WHEN = "You can answer every module's Interview questions without notes"
 # The site names no vendor platform (owner decision, 2 November 2026), so notebooks that only
 # run on Databricks stay in the course and off the site; the site's import rewrites the prose.
 SITE_HIDDEN = re.compile(r"databricks", re.I)
@@ -159,6 +162,17 @@ def module_entry(m: dict, code: str, track: dict, ids: dict, mistakes: list[str]
     return module, home
 
 
+def exercise_page(p: dict) -> dict | None:
+    """The part's exercise page, `<part>/exercise/README.md`, if it has one; the site vendors it as `<part>/exercise.md`."""
+    page = ROOT / p["folder"] / "exercise" / "README.md"
+    if not page.exists():
+        return None
+    h1 = re.match(r"# (.+)", page.read_text())
+    if not h1:
+        raise ValueError(f"{page.relative_to(ROOT)}: no H1")
+    return {"slug": EXERCISE_SLUG, "title": british(h1.group(1).strip()), "source": f"{VENDORED}/{p['folder']}/exercise.md"}
+
+
 def export() -> str:
     cur = load()
     slugs = yaml.safe_load((ROOT / "docs/fde-site-slugs.yaml").read_text())
@@ -171,6 +185,8 @@ def export() -> str:
         t, c = slugs["tracks"][p["id"]], copy[p["id"]]
         mods = [m for m in cur["modules"] if m["part"] == p["id"] and (ROOT / theory_dir(m) / "README.md").exists()]
         for i, m in enumerate(mods, 1):
+            if slugs["modules"][m["key"]]["slug"] == EXERCISE_SLUG:
+                raise ValueError(f"module {m['key']}: slug {EXERCISE_SLUG!r} is reserved for the part exercise")
             module, home = module_entry(m, f"{t['code']}.{i}", t, slugs["modules"][m["key"]], mistakes[m["key"]])
             modules.append(module)
             lessons += home
@@ -186,8 +202,9 @@ def export() -> str:
                 "whyItMatters": c["whyItMatters"], "outcomes": c["outcomes"],
                 "exercise": c["exercise"], "assessment": "Each module's Interview questions",
                 "interviewRelevance": c["interviewRelevance"],
-                "doneWhen": "You can answer every module's Interview questions without notes",
+                "doneWhen": c.get("doneWhen", DONE_WHEN),
                 "modules": [m["slug"] for m in modules if m["track"] == t["slug"]],
+                **({"exercisePage": ex} if (ex := exercise_page(p)) else {}),
             }],
         })
         prerequisite = t["slug"]
