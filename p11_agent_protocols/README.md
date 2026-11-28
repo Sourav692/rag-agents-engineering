@@ -12,3 +12,5 @@ Expose tools, data and whole agents as services with the Model Context Protocol 
 | [M39 Building MCP Servers & Clients](m39_building_mcp_servers_and_clients/README.md) | Advanced | ~4 h | 7 | 3 |
 | [M40 MCP Applications & RAG over MCP](m40_mcp_applications/README.md) | Advanced | ~5 h | 5 | 3 |
 | [M41 A2A: Agent-to-Agent Protocol](m41_a2a_protocol/README.md) | Advanced | ~4 h | 4 | 0 |
+
+Part exercise: [exercise/README.md](exercise/README.md), one task that draws on the modules above.

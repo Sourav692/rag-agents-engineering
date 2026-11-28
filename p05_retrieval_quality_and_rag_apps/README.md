@@ -14,3 +14,5 @@ Hybrid search, query transformation and reranking, then complete RAG application
 | [M19 End-to-End RAG Systems](m19_end_to_end_rag_systems/README.md) | Core | ~7 h | 8 | 3 |
 | [M20 Multimodal RAG](m20_multimodal_rag/README.md) | Core | ~3 h | 2 | 2 |
 | [M21 Framework Fluency: LlamaIndex](m21_llamaindex/README.md) | Core | ~3 h | 4 | 1 |
+
+Part exercise: [exercise/README.md](exercise/README.md), one task that draws on the modules above.

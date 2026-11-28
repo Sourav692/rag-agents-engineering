@@ -11,3 +11,5 @@ Planning, reflection and search over reasoning paths; coding, computer-use and d
 | [M25 Planning, Reflection & Reasoning Patterns](m25_planning_reflection_reasoning/README.md) | Advanced | ~6 h | 8 | 9 |
 | [M26 Coding, Computer-Use & Deep Agents](m26_coding_computer_use_and_deep_agents/README.md) | Expert | ~5 h | 2 | 6 |
 | [M27 Human Approval & Applied Single-Agent Builds](m27_human_approval_applied_agents/README.md) | Advanced | ~5 h | 4 | 6 |
+
+Part exercise: [exercise/README.md](exercise/README.md), one task that draws on the modules above.
