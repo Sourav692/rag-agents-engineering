@@ -53,7 +53,7 @@ Offline: TF-IDF retrieval, no model calls and no API keys.
 
 ## Solution
 
-The worked solution is [solution/p04_exercise_solution.ipynb](solution/p04_exercise_solution.ipynb). Open it from `exercise/solution/` so `../data/` resolves, and run it top to bottom with the default environment (`uv run jupyter lab`).
+The worked solution is [solution/p04_exercise_solution.ipynb](solution/p04_exercise_solution.ipynb) ([open in Colab](https://colab.research.google.com/github/Sourav692/rag-agents-engineering/blob/main/p04_rag_foundations/exercise/solution/p04_exercise_solution.ipynb)). Locally, open it from `exercise/solution/` so `../data/` resolves, and run it top to bottom with the default environment (`uv run jupyter lab`). In Colab, clone the repository first, because the notebook reads the corpus and `src/lab_kit.py` from it.
 
 Our run, 28 November 2026, scikit-learn 1.9.1 and langchain-text-splitters 1.1.3, offline:
 
