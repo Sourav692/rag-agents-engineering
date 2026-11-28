@@ -42,15 +42,15 @@ The questions, the retriever, the prompt, the model and its temperature stay fix
 flowchart TD
     load["Load the handbook and 10 golden questions"]
     load --> chain["Chain: retrieve, prompt, model, parser"]
-    load --> graph["Graph: retrieve, then draft"]
-    graph --> route{"Top passage from a billing file?"}
+    load --> gph["Graph: retrieve, then draft"]
+    gph --> route{"Top passage from a billing file?"}
     route -->|no| send["send"]
     route -->|yes| review["review: interrupt(), thread parked"]
     review --> resume["Scripted reviewer: Command(resume=...)"]
     resume -->|"exactly approve"| send
     resume -->|"anything else"| hold["hold"]
     chain --> compare["Compare drafts with the chain's answers"]
-    graph --> compare
+    gph --> compare
     send --> count["Count checkpoints and review notices"]
     hold --> count
 ```
