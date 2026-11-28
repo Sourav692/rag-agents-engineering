@@ -67,6 +67,17 @@ Notebooks ship with outputs cleared, as they did in the source repos.
 - A lesson's tier is `optional` when it has notebooks and none is mandatory; otherwise `mandatory` (lessons with no notebook too). `lesson_tier()`, `lesson_dir()` and `lesson_pages()` in `scripts/curriculum_lib.py` give the paths.
 - Lab rules: a solution reads data only from `../data/` and may import from `src/` (`src/lab_kit.py` has the metrics and the TF-IDF baseline); it never reads `data/`, another module's folder or another lab's output. Lab data is at most 5 MB per lab. The shared corpus, `data/larkspur/`, is copied unchanged into `lab/data/larkspur/`. Numbers in a lab README come only from a real run of its solution, with the date and the models used. `tests/test_labs.py` checks these rules.
 - Part exercises: one task per part that draws on several of its modules, the site's track exercise at `/learn/<track>/exercise`. `exercise/` follows the lab rules (own data, outputs cleared, numbers only from a real run with its date and versions), and `tests/test_labs.py` checks it the same way. Every step must rest on something the part's lessons teach; a step they do not teach is marked *New here:*. The page's H1 is the site title; its Done when line for the track page is `doneWhen` in `docs/fde-site-copy.yaml`. P04's is the reference build.
+- Exercise README format. The site builds the exercise page from fixed headings, and `tests/test_labs.py` (`test_exercise_readmes_follow_the_format`) fails on any drift. After the H1, use exactly these `##` headings, in this order:
+  1. Problem statement: the scenario, and the rule the learner applies.
+  2. What you will learn: a bullet list.
+  3. Before you start: `###` panels named Lessons, Dataset, Code and Environment.
+  4. Experiment workflow: one sentence on what stays fixed, then the page's only ```` ```mermaid ```` flowchart, then an optional extension line.
+  5. Implementation tasks: `### NN Title` per task (`### 01 Load the data`), the task text, an optional code fence and an optional *New here:* line.
+  6. Record results: one Markdown table. The first column labels the rows, an empty cell is a learner input, and a filled cell (such as `none`) is fixed text.
+  7. Done when: three to five bullets.
+  8. Common mistakes: `###` per mistake, one or two sentences each.
+  9. Interview angle: the question in double quotes on its own line, then the answer.
+  10. Worked solution: the notebook and Colab links first, then `Our run, <date>, <versions>, offline.`, the numbers table and the reasoning. The site cuts the date from that line, and the README keeps it.
 - The build never writes under `lab/` or `exercise/`, and never writes a theory page.
 
 ### Editing the curriculum

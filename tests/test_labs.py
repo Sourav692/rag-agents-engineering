@@ -69,6 +69,51 @@ def test_exercises_have_a_readme_and_one_solution():
         assert found == [f"{part[:3]}_exercise_solution.ipynb"], f"{part}/exercise: {found}"
 
 
+EXERCISE_HEADINGS = [
+    "Problem statement",
+    "What you will learn",
+    "Before you start",
+    "Experiment workflow",
+    "Implementation tasks",
+    "Record results",
+    "Done when",
+    "Common mistakes",
+    "Interview angle",
+    "Worked solution",
+]
+RUN_LINE = re.compile(r"^Our run, \d{1,2} [A-Z][a-z]+ \d{4}, .+, offline\.$", re.M)
+
+
+def _exercise_sections(text: str) -> dict[str, str]:
+    """`##` heading to body. Fenced code is blanked first, so a `## ` inside a fence is not a heading."""
+    text = re.sub(r"^```.*?^```", lambda m: re.sub(r"[^\n]", " ", m.group()), text, flags=re.M | re.S)
+    parts = re.split(r"^## (.+)$", text, flags=re.M)
+    return dict(zip(parts[1::2], parts[2::2]))
+
+
+def test_exercise_readmes_follow_the_format():
+    # The site renders an exercise page from these headings (CLAUDE.md, Part exercises).
+    for e in EXERCISES:
+        where = f"{e.parent.name}/exercise/README.md"
+        raw = (e / "README.md").read_text()
+        sections = _exercise_sections(raw)
+        assert list(sections) == EXERCISE_HEADINGS, f"{where}: headings {list(sections)}"
+        workflow = raw.split("## Experiment workflow", 1)[1].split("## Implementation tasks", 1)[0]
+        assert raw.count("```mermaid") == 1 and "```mermaid" in workflow, (
+            f"{where}: one mermaid fence, under Experiment workflow"
+        )
+        assert re.search(r"^### \d\d \S", sections["Implementation tasks"], re.M), f"{where}: tasks need ### NN Title"
+        table = re.search(r"^\|.+\|\n\|[-| ]+\|", sections["Record results"], re.M)
+        assert table, f"{where}: Record results needs a table"
+        done = re.findall(r"^- ", sections["Done when"], re.M)
+        assert 3 <= len(done) <= 5, f"{where}: Done when has {len(done)} items, wants 3 to 5"
+        question = re.search(r'^".+\?"$', sections["Interview angle"], re.M)
+        assert question, f"{where}: interview question in quotes on its own line"
+        assert RUN_LINE.search(sections["Worked solution"]), (
+            f"{where}: Worked solution needs 'Our run, <date>, <versions>, offline.'"
+        )
+
+
 def test_solutions_are_clean():
     for s in SOLUTIONS:
         nb = nbformat.read(s, as_version=4)
