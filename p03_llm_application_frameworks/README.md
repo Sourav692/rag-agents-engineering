@@ -12,3 +12,5 @@ LangChain models, prompts, parsers and LCEL; LangGraph state, routing, persisten
 | [M07 LCEL, Runnables & Chains](m07_lcel_runnables_and_chains/README.md) | Foundation | ~3 h | 7 | 5 |
 | [M08 LangGraph Core: Graphs, State & Control Flow](m08_langgraph_core/README.md) | Foundation | ~4 h | 10 | 0 |
 | [M09 LangGraph Runtime: Persistence, HITL & Streaming](m09_langgraph_runtime/README.md) | Foundation | ~4 h | 9 | 0 |
+
+Part exercise: [exercise/README.md](exercise/README.md), one task that draws on the modules above.

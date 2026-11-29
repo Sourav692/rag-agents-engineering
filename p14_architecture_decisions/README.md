@@ -10,4 +10,6 @@ The decision that closes the course: which architecture to build for the capston
 |---|---|---|---|---|
 | [M46 Architecture Synthesis: Choosing a System Design](m46_architecture_synthesis/README.md) | Expert | ~3 h | 2 | 0 |
 
+Part exercise: [exercise/README.md](exercise/README.md), one task that draws on the modules above.
+
 Then pick one of the [capstone projects](../capstones/README.md) (~12 h).
